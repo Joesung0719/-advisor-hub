@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="理財寶庫">
+  <title>理財規劃寶庫｜隨身工作入口</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --fg: #0f172a;
+      --mut: #475569;
+      --bd: #e2e8f0;
+      --navy: #0f172a;
+      --navy2: #1e293b;
+      --gold: #f59e0b;
+      --gold-soft: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --ui: 1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --fg: #f1f5f9;
+        --mut: #94a3b8;
+        --bd: #1f2937;
+        --gold-soft: #29200b;
+        --blue-soft: #10203a;
+        --green-soft: #0c261f;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: calc(16px * var(--ui)); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      padding: 12px 12px 40px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+    }
+    .hdr-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      background: var(--gold);
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.03em;
+    }
+    h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.02em; }
+    .sub { margin: 6px 0 0; font-size: 0.85rem; color: #cbd5e1; }
+    .fs-ctl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .fs-ctl button {
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .fs-ctl button:hover { background: rgba(255,255,255,0.16); }
+
+    /* Law Quick Search */
+    .law-box {
+      margin-top: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .law-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .law-form input {
+      flex: 1;
+      min-width: 210px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .law-form input::placeholder { color: #94a3b8; }
+    .law-form input:focus { border-color: var(--gold); }
+    .law-form button {
+      background: var(--gold);
+      color: #0f172a;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .law-form button:hover { filter: brightness(1.06); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 99px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .chip:hover { background: rgba(245, 158, 11, 0.25); color: #fde68a; border-color: rgba(245, 158, 11, 0.5); }
+
+    /* Tax KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .kpi .k { font-size: 0.75rem; color: var(--mut); }
+    .kpi .v { font-size: 1.05rem; font-weight: 800; color: var(--fg); margin-top: 2px; }
+    .kpi .s { font-size: 0.7rem; color: var(--mut); }
+
+    /* Sections */
+    section { margin-top: 22px; }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding-left: 10px;
+      border-left: 4px solid var(--gold);
+    }
+    .sec-title small { font-size: 0.76rem; font-weight: 500; color: var(--mut); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 15px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .card.featured { border-left: 4px solid var(--blue); }
+    .card.gold { border-left: 4px solid var(--gold); }
+    .card.green { border-left: 4px solid var(--green); }
+    .card-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card h3 { margin: 0; font-size: 1rem; line-height: 1.35; }
+    .pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .pill.gold { background: var(--gold-soft); color: #b45309; }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .card p { margin: 7px 0 0; font-size: 0.83rem; color: var(--mut); }
+    .sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--bd);
+    }
+    .sub-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--bd);
+    }
+    .sub-btn:hover { border-color: var(--gold); }
+
+    /* Compact List Cards */
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 8px;
+    }
+    .row-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 11px;
+      padding: 11px 14px;
+      text-decoration: none;
+      color: var(--fg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 48px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .row-link:hover { border-color: var(--gold); }
+    .row-link span.meta { font-size: 0.75rem; font-weight: 500; color: var(--mut); white-space: nowrap; }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bd);
+      font-size: 0.78rem;
+      color: var(--mut);
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="hdr-top">
+        <div class="brand">
+          <span class="badge">2026 / 115年版</span>
+          <h1>理財規劃寶庫・隨身工作入口</h1>
+        </div>
+        <div class="fs-ctl" title="調整畫面字級">
+          <button type="button" onclick="chgFont(-1)">A−</button>
+          <button type="button" onclick="chgFont(1)">A＋</button>
+        </div>
+      </div>
+      <p class="sub">一頁整合台美試算系統、Google 雲端試算表／簡報、合規與稅務手冊、銀行轉職速補包與全國法規快搜</p>
+
+      <div class="law-box">
+        <form class="law-form" onsubmit="searchMoj(event)">
+          <input id="lawKw" type="text" placeholder="🔍 直接查全國法規資料庫（例：遺產及贈與稅法、民法 1223、保險法）" autocomplete="off">
+          <button type="submit">查詢 law.moj.gov.tw ↗</button>
+        </form>
+        <div class="chips">
+          <a class="chip" href="https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E9%81%BA%E7%94%A2%E5%8F%8A%E8%B4%88%E8%88%87%E7%A8%85%E6%B3%95" target="_blank" rel="noopener">遺產及贈與稅法</a>
+          <a class="chip" href="https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E6%89%80%E5%BE%97%E5%9F%BA%E6%9C%AC%E7%A8%85%E9%A1%8D%E6%A2%9D%E4%BE%8B" target="_blank" rel="noopener">所得基本稅額條例</a>
+          <a class="chip" href="https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E6%89%80%E5%BE%97%E7%A8%85%E6%B3%95" target="_blank" rel="noopener">所得稅法</a>
+          <a class="chip" href="https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E6%B0%91%E6%B3%95" target="_blank" rel="noopener">民法（繼承／特留分）</a>
+          <a class="chip" href="https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E4%BF%9D%E9%9A%AA%E6%B3%95" target="_blank" rel="noopener">保險法</a>
+          <a class="chip" href="https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E9%87%91%E8%9E%8D%E6%B6%88%E8%B2%BB%E8%80%85%E4%BF%9D%E8%AD%B7%E6%B3%95" target="_blank" rel="noopener">金融消保法</a>
+          <a class="chip" href="https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E9%8A%80%E8%A1%8C%E6%B3%95" target="_blank" rel="noopener">銀行法</a>
+          <a class="chip" href="https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E4%BF%A1%E8%A8%97%E6%B3%95" target="_blank" rel="noopener">信託法</a>
+          <a class="chip" href="https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E4%BF%9D%E8%AD%B7%E6%B3%95" target="_blank" rel="noopener">個資法</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2026 常用稅務關鍵數字 -->
+    <div class="kpi-strip">
+      <div class="kpi"><div class="k">遺產稅免稅額（2026）</div><div class="v">1,333 萬</div><div class="s">2027 依財政部年底公告</div></div>
+      <div class="kpi"><div class="k">贈與稅免稅額（每人/年）</div><div class="v">244 萬</div><div class="s">2027 依財政部年底公告</div></div>
+      <div class="kpi"><div class="k">海外所得計入門檻</div><div class="v">100 萬</div><div class="s">全戶達 100 萬全數計入</div></div>
+      <div class="kpi"><div class="k">個人基本所得免稅額</div><div class="v">750 萬</div><div class="s">超過部分按 20% 計</div></div>
+      <div class="kpi"><div class="k">特定身故保險金免計額</div><div class="v">3,740 萬</div><div class="s">每申報戶／留意實質課稅</div></div>
+      <div class="kpi"><div class="k">美國 NRA 遺產稅門檻</div><div class="v">US$ 60,000</div><div class="s">美股／美 ETF 計入 situs</div></div>
+    </div>
+
+    <!-- 一、自有台美試算系統 -->
+    <section>
+      <div class="sec-title"><span>🧮 自有台美退休與稅務試算系統</span><small>GitHub Pages 即時開啟</small></div>
+      <div class="grid">
+        <div class="card featured">
+          <div>
+            <div class="card-hd">
+              <h3>🇹🇼 全方位退休與傳承規劃試算</h3>
+              <span class="pill">115年版</span>
+            </div>
+            <p>跨職業退休金流逆算、長照壓力測試、遺贈稅與房地合一 2.0、員工股票、股權信託與財務健診。</p>
+          </div>
+          <div class="sub-links">
+            <a class="sub-btn" href="https://joesung0719.github.io/cfp-planner/" target="_blank" rel="noopener">🚀 正式版 ↗</a>
+            <a class="sub-btn" href="https://joesung0719.github.io/cfp-planner/trial/" target="_blank" rel="noopener">🧪 試用版 ↗</a>
+            <a class="sub-btn" href="https://github.com/joesung0719/cfp-planner" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="card featured">
+          <div>
+            <div class="card-hd">
+              <h3>🇺🇸 美國稅務試算（NRA／綠卡／美籍）</h3>
+              <span class="pill">2026年版</span>
+            </div>
+            <p>非美國人 6 萬美元遺產稅與 30% 預扣、綠卡與美國公民全球所得、FEIE、FBAR／8938、PFIC 與離境稅。</p>
+          </div>
+          <div class="sub-links">
+            <a class="sub-btn" href="https://joesung0719.github.io/us-tax-planner/#nra" target="_blank" rel="noopener">🚀 NRA 入口 ↗</a>
+            <a class="sub-btn" href="https://joesung0719.github.io/us-tax-planner/#gc" target="_blank" rel="noopener">綠卡 ↗</a>
+            <a class="sub-btn" href="https://joesung0719.github.io/us-tax-planner/#usc" target="_blank" rel="noopener">公民 ↗</a>
+            <a class="sub-btn" href="https://joesung0719.github.io/us-tax-planner/trial/" target="_blank" rel="noopener">🧪 試用版 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、Google 雲端實戰工具 -->
+    <section>
+      <div class="sec-title"><span>📊 Google 雲端實戰工作台</span><small>僅限登入個人 Google 帳號開啟</small></div>
+      <div class="grid">
+        <a class="card gold" href="https://drive.google.com/drive/folders/1sbCHlpZjSs_MVC7VTr-dhG_mmAKxEfgH" target="_blank" rel="noopener">
+          <div>
+            <div class="card-hd"><h3>📁 雲端硬碟總資料夾</h3><span class="pill gold">Google Drive</span></div>
+            <p>開啟「理財顧問寶庫」完整 6 大資料夾（含範本、轉職速補包、法規知識庫與網站備份）。</p>
+          </div>
+        </a>
+
+        <a class="card green" href="https://docs.google.com/spreadsheets/d/1wgT3JvWmtySlArJdlX5efjz0N7NYrvRsO4xcPhOCSYs/edit" target="_blank" rel="noopener">
+          <div>
+            <div class="card-hd"><h3>📈 客戶財務健檢試算表（範例）</h3><span class="pill green">Google Sheets</span></div>
+            <p>內建收支結餘、六大財務指標自動亮燈判定、退休三情境複利公式與資產配置比例連動。</p>
+          </div>
+        </a>
+
+        <a class="card featured" href="https://docs.google.com/presentation/d/1rBvl4txRwkbuKNYeF3ZhSP8AsrARXFpC5mza_4GpDSU/edit" target="_blank" rel="noopener">
+          <div>
+            <div class="card-hd"><h3>🖼️ 退休與資產配置簡報（範例）</h3><span class="pill">Google Slides</span></div>
+            <p>6 頁商務版面，含財務健檢、三情境模擬、攻守配置、保障信託檢核、演講備忘與合規警語。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 三、法規合規與銀行轉職速查 -->
+    <section>
+      <div class="sec-title"><span>🛡️ 法規合規、稅務與銀行轉職手冊</span><small>Google 文件・手機直接閱讀</small></div>
+      <div class="list-grid">
+        <a class="row-link" href="https://docs.google.com/document/d/1_yFxhBrn3V4ZudPxJSaJQjjKdIXmPA5gYjmHHnzjc6k/edit" target="_blank" rel="noopener">
+          <span>🚨 壽險＆銀行理專合規紅線手冊</span><span class="meta">法規紅線 ↗</span>
+        </a>
+        <a class="row-link" href="https://docs.google.com/document/d/1FkT0tP0T0G6TlB3BgSywvQp_g8jUA8Zj7Fgsiwqrm5k/edit" target="_blank" rel="noopener">
+          <span>🧾 台灣財務規劃常用稅務速查表</span><span class="meta">2026～2027 ↗</span>
+        </a>
+        <a class="row-link" href="https://docs.google.com/document/d/1KeN3vLV2OJeLPEcQRsDu9VpHUgyLS0SXC1XYwFSwWAM/edit" target="_blank" rel="noopener">
+          <span>✍️ 行銷文案與話術禁語對照表</span><span class="meta">合規警語 ↗</span>
+        </a>
+        <a class="row-link" href="https://docs.google.com/document/d/109nCPe7Fiq1dUiooeHpXkxF4tVipRu1BP51PVM1MEBc/edit" target="_blank" rel="noopener">
+          <span>🎯 銀行轉職：證照盤點與 30 天計畫</span><span class="meta">速補包 01 ↗</span>
+        </a>
+        <a class="row-link" href="https://docs.google.com/document/d/1sSuVAxOY9MgztrjXWRDloA1PcX3jfoZMKbMDU3cj4k8/edit" target="_blank" rel="noopener">
+          <span>🏦 銀行五大核心商品速通（壽險對照）</span><span class="meta">速補包 02 ↗</span>
+        </a>
+        <a class="row-link" href="https://docs.google.com/document/d/1DAF6M0LgZnd1k-BoQMJAk3IUGUd28IQ0_x13T7QN7v8/edit" target="_blank" rel="noopener">
+          <span>💬 銀行實戰 KPI 與十大客戶 QA 話術</span><span class="meta">速補包 03 ↗</span>
+        </a>
+        <a class="row-link" href="https://docs.google.com/document/d/1-xumm8tt9OLvswhUOgLfucHSHInKnc4vNB__nVO4Anw/edit" target="_blank" rel="noopener">
+          <span>🗣️ 常見理財 QA 與 LINE 關懷話術庫</span><span class="meta">溝通庫 ↗</span>
+        </a>
+        <a class="row-link" href="https://docs.google.com/document/d/1Dk2eqcBIbDFvfZ-x4-FR0Dn1_yJCNlSXgXzX3zMknn0/edit" target="_blank" rel="noopener">
+          <span>🧭 台美試算網站導覽與體檢清單</span><span class="meta">待修備忘 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 四、官方第一手查詢網站 -->
+    <section>
+      <div class="sec-title"><span>🏛️ 官方第一手查核入口</span><small>法規與稅額最終核對用</small></div>
+      <div class="list-grid">
+        <a class="row-link" href="https://law.moj.gov.tw/" target="_blank" rel="noopener">
+          <span>⚖️ 法務部全國法規資料庫</span><span class="meta">law.moj.gov.tw ↗</span>
+        </a>
+        <a class="row-link" href="https://law.fsc.gov.tw/" target="_blank" rel="noopener">
+          <span>🏛️ 金管會主管法規查詢系統</span><span class="meta">銀行／保險／信託 ↗</span>
+        </a>
+        <a class="row-link" href="https://www.etax.nat.gov.tw/" target="_blank" rel="noopener">
+          <span>🧾 財政部稅務入口網</span><span class="meta">免稅額與試算 ↗</span>
+        </a>
+        <a class="row-link" href="https://edesk.bli.gov.tw/" target="_blank" rel="noopener">
+          <span>👴 勞保局 e 化服務系統</span><span class="meta">勞保／勞退查詢 ↗</span>
+        </a>
+        <a class="row-link" href="https://www.irs.gov/" target="_blank" rel="noopener">
+          <span>🇺🇸 美國國稅局（IRS）</span><span class="meta">706-NA / Pub 519 ↗</span>
+        </a>
+        <a class="row-link" href="https://drive.google.com/drive/folders/1TPtik3mMlUiVzqIYRLKylXvsNwpZf10A" target="_blank" rel="noopener">
+          <span>📂 雲端網站備份與美國稅務查證筆記</span><span class="meta">06 資料夾 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <strong>安全與合規備忘：</strong>本頁僅為個人專屬工作導航書籤，未儲存任何客戶個資或機密資料；Google 雲端文件與試算表均受個人帳號存取權限保護。所有稅務門檻與試算模型僅供研究與觀念交流參考，實際規劃仍須以最新官方公告、正式商品說明書及所屬金融機構內控規範為準。
+    </footer>
+  </div>
+
+  <script>
+    const LEVELS = [1, 1.1, 1.2, 1.3];
+    let idx = +(localStorage.getItem('hub.fontIdx') || 0);
+    if (idx < 0 || idx >= LEVELS.length) idx = 0;
+    function applyFont() { document.documentElement.style.setProperty('--ui', LEVELS[idx]); }
+    function chgFont(d) {
+      idx = Math.min(LEVELS.length - 1, Math.max(0, idx + d));
+      try { localStorage.setItem('hub.fontIdx', String(idx)); } catch (e) {}
+      applyFont();
+    }
+    applyFont();
+
+    function searchMoj(e) {
+      e.preventDefault();
+      const q = document.getElementById('lawKw').value.trim();
+      const url = q
+        ? 'https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=' + encodeURIComponent(q)
+        : 'https://law.moj.gov.tw/';
+      window.open(url, '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
